@@ -11,29 +11,45 @@ interface Product {
 // Define props interface for ProductCard
 interface ProductCardProps {
   product: Product
+  setCartCount: () => void
 }
 
 // ProductCard component - manages its own local quantity state
 // Each card independently manages its quantity using useState
-const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+// Also receives setCartCount function to update shared state in parent
+const ProductCard: React.FC<ProductCardProps> = ({ product, setCartCount }) => {
   // Local state for quantity - each ProductCard owns its own state
   const [quantity, setQuantity] = useState(1)
 
   // Increase quantity
   const increaseQuantity = () => {
-    setQuantity(prev => prev + 1)
+    console.log('Increase quantity clicked, current:', quantity)
+    setQuantity(prev => {
+      console.log('Setting quantity from', prev, 'to', prev + 1)
+      return prev + 1
+    })
   }
 
   // Decrease quantity but never below 1
   const decreaseQuantity = () => {
-    setQuantity(prev => (prev > 1 ? prev - 1 : 1))
+    console.log('Decrease quantity clicked, current:', quantity)
+    setQuantity(prev => {
+      const newQty = prev > 1 ? prev - 1 : 1
+      console.log('Setting quantity from', prev, 'to', newQty)
+      return newQty
+    })
   }
 
-  // Handle add to cart (for demo purposes, just logs to console)
+  // Handle add to cart - updates both local console and shared cart state
   const handleAddToCart = () => {
+    console.log('=== BUTTON CLICKED ===')
     console.log(`Added ${quantity} x ${product.title} to cart`)
-    // Note: This doesn't update the navbar cart count yet
-    // That's the problem we'll solve with shared state in future branches
+    console.log('setCartCount function:', setCartCount)
+    console.log('typeof setCartCount:', typeof setCartCount)
+    // Update shared cart state in parent component (lifting state up)
+    setCartCount()
+    console.log('Called setCartCount()')
+    console.log('=== END CLICK ===')
   }
 
   return (

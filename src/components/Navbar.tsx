@@ -1,9 +1,15 @@
 
 import React from 'react'
 
-// Navbar component - displays store title and static cart count
-// Note: Cart count is intentionally static for this local state demo
-const Navbar: React.FC = () => {
+// Define props interface for Navbar
+interface NavbarProps {
+  cartCount: number
+}
+
+// Navbar component - displays store title and dynamic cart count
+// Now receives cartCount as prop from parent (App component)
+const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
+  console.log('Navbar cartCount:', cartCount)
   return (
     <nav style={{ backgroundColor: 'white', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)', borderBottom: '1px solid #f3f4f6', paddingLeft: '24px', paddingRight: '24px', paddingTop: '12px', paddingBottom: '12px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -25,7 +31,7 @@ const Navbar: React.FC = () => {
             />
           </svg>
           <span style={{ fontSize: '14px', fontWeight: '600', color: '#374151' }}>
-            Cart (0)
+            Cart ({cartCount})
           </span>
         </div>
       </div>

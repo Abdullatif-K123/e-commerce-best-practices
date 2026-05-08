@@ -7,9 +7,8 @@ interface NavbarProps {
 }
 
 // Navbar component - displays store title and dynamic cart count
-// Now receives cartCount as prop from parent (App component)
+// Now receives cartCount as prop from parent (Header component)
 const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
-  console.log('Navbar cartCount:', cartCount)
   return (
     <nav style={{ backgroundColor: 'white', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)', borderBottom: '1px solid #f3f4f6', paddingLeft: '24px', paddingRight: '24px', paddingTop: '12px', paddingBottom: '12px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

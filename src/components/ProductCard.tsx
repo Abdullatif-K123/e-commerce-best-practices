@@ -11,7 +11,7 @@ interface Product {
 // Define props interface for ProductCard
 interface ProductCardProps {
   product: Product
-  setCartCount: () => void
+  setCartCount: (quantity: number) => void
 }
 
 // ProductCard component - manages its own local quantity state
@@ -19,37 +19,30 @@ interface ProductCardProps {
 // Also receives setCartCount function to update shared state in parent
 const ProductCard: React.FC<ProductCardProps> = ({ product, setCartCount }) => {
   // Local state for quantity - each ProductCard owns its own state
-  const [quantity, setQuantity] = useState(1)
+  const [quantity, setQuantity] = useState(0)
 
   // Increase quantity
   const increaseQuantity = () => {
-    console.log('Increase quantity clicked, current:', quantity)
-    setQuantity(prev => {
-      console.log('Setting quantity from', prev, 'to', prev + 1)
-      return prev + 1
-    })
+    setQuantity(prev => prev + 1)
+    setCartCount(1) // Add 1 item to global cart
   }
 
-  // Decrease quantity but never below 1
+  // Decrease quantity but never below 0
   const decreaseQuantity = () => {
-    console.log('Decrease quantity clicked, current:', quantity)
-    setQuantity(prev => {
-      const newQty = prev > 1 ? prev - 1 : 1
-      console.log('Setting quantity from', prev, 'to', newQty)
-      return newQty
-    })
+    if (quantity > 0) {
+      setQuantity(prev => prev - 1)
+      setCartCount(-1) // Remove 1 item from global cart
+    }
   }
 
-  // Handle add to cart - updates both local console and shared cart state
+  // Handle add to cart - updates shared cart state in parent
   const handleAddToCart = () => {
-    console.log('=== BUTTON CLICKED ===')
     console.log(`Added ${quantity} x ${product.title} to cart`)
-    console.log('setCartCount function:', setCartCount)
-    console.log('typeof setCartCount:', typeof setCartCount)
-    // Update shared cart state in parent component (lifting state up)
-    setCartCount()
-    console.log('Called setCartCount()')
-    console.log('=== END CLICK ===')
+    // Update shared cart state in parent component (prop drilling)
+    // Pass the selected quantity to the parent function
+    setCartCount(quantity)
+    // Reset quantity to 0 after adding to cart
+    setQuantity(0)
   }
 
   return (

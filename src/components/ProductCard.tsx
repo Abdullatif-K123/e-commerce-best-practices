@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+import React from 'react'
+import { useCart } from '../contexts/CartContext'
 
-// Define TypeScript interface for product
 interface Product {
   id: number
   title: string
@@ -8,46 +8,32 @@ interface Product {
   image: string
 }
 
-// Define props interface for ProductCard
 interface ProductCardProps {
   product: Product
-  setCartCount: (quantity: number) => void
 }
 
-// ProductCard component - manages its own local quantity state
-// Each card independently manages its quantity using useState
-// Also receives setCartCount function to update shared state in parent
-const ProductCard: React.FC<ProductCardProps> = ({ product, setCartCount }) => {
-  // Local state for quantity - each ProductCard owns its own state
-  const [quantity, setQuantity] = useState(0)
+const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  const { setCartCount, quantities, setQuantity } = useCart()
+  const quantity = quantities[product.id] || 0
 
-  // Increase quantity
   const increaseQuantity = () => {
-    setQuantity(prev => prev + 1)
-    setCartCount(1) // Add 1 item to global cart
+    const newQuantity = quantity + 1
+    setQuantity(product.id, newQuantity)
+    setCartCount(1)
   }
 
-  // Decrease quantity but never below 0
   const decreaseQuantity = () => {
     if (quantity > 0) {
-      setQuantity(prev => prev - 1)
-      setCartCount(-1) // Remove 1 item from global cart
+      const newQuantity = quantity - 1
+      setQuantity(product.id, newQuantity)
+      setCartCount(-1)
     }
   }
 
-  // Handle add to cart - updates shared cart state in parent
-  const handleAddToCart = () => {
-    console.log(`Added ${quantity} x ${product.title} to cart`)
-    // Update shared cart state in parent component (prop drilling)
-    // Pass the selected quantity to the parent function
-    setCartCount(quantity)
-    // Reset quantity to 0 after adding to cart
-    setQuantity(0)
-  }
+ 
 
   return (
     <div style={{ backgroundColor: 'white', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)', overflow: 'hidden', border: '1px solid #f3f4f6', transition: 'all 0.2s' }}>
-      {/* Product Image */}
       <div style={{ width: '100%', height: '160px', backgroundColor: '#f9fafb', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
         <img 
           src={product.image} 
@@ -58,7 +44,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, setCartCount }) => {
         />
       </div>
 
-      {/* Product Info */}
       <div style={{ padding: '16px' }}>
         <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#1f2937', marginBottom: '4px' }}>
           {product.title}
@@ -67,7 +52,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, setCartCount }) => {
           ${product.price}
         </p>
 
-        {/* Quantity Selector */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
           <span style={{ fontSize: '14px', color: '#6b7280' }}>Qty:</span>
           <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #e5e7eb', borderRadius: '8px', overflow: 'hidden' }}>
@@ -88,22 +72,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, setCartCount }) => {
             </button>
           </div>
         </div>
-
-        {/* Add to Cart Button */}
-        <button
-          onClick={handleAddToCart}
-          style={{ width: '100%', background: 'linear-gradient(to right, #2563eb, #1d4ed8)', color: 'white', paddingTop: '10px', paddingBottom: '10px', paddingLeft: '16px', paddingRight: '16px', borderRadius: '8px', fontSize: '14px', fontWeight: '500', border: 'none', cursor: 'pointer', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.1)', transition: 'all 0.2s' }}
-          onMouseOver={(e) => {
-            e.currentTarget.style.background = 'linear-gradient(to right, #1d4ed8, #1e40af)'
-            e.currentTarget.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)'
-          }}
-          onMouseOut={(e) => {
-            e.currentTarget.style.background = 'linear-gradient(to right, #2563eb, #1d4ed8)'
-            e.currentTarget.style.boxShadow = '0 1px 2px rgba(0, 0, 0, 0.1)'
-          }}
-        >
-          Add To Cart
-        </button>
+ 
       </div>
     </div>
   )

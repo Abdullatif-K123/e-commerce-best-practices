@@ -1,18 +1,13 @@
 import React from 'react'
 import ProductList from './ProductList'
 
-// Define props interface for CategoryFilter
-interface CategoryFilterProps {
-  setCartCount: (quantity: number) => void
-}
-
-// CategoryFilter component - demonstrates prop drilling (4th layer)
-// This component receives setCartCount prop but doesn't use it directly
-// It only passes it down to ProductList - this is prop drilling!
-// This is the 4th layer in the prop drilling chain: App → Layout → Pages → CategoryFilter → ProductList → ProductCard
-const CategoryFilter: React.FC<CategoryFilterProps> = ({ setCartCount }) => {
+// CategoryFilter component - demonstrates Context API solution
+// This component NO LONGER receives props for cart functionality
+// Context API eliminates the need for prop drilling through this component
+// Previously this component was a "middleman" passing setCartCount prop it didn't use
+const CategoryFilter: React.FC = () => {
   // This component could have category filtering logic, but for demo purposes
-  // it only demonstrates prop drilling by passing props down
+  // it only demonstrates how Context API eliminates prop drilling
   
   return (
     <div style={{ marginBottom: '24px' }}>
@@ -32,8 +27,9 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({ setCartCount }) => {
         </button>
       </div>
       
-      {/* PROP DRILLING: Passing setCartCount down to ProductList */}
-      <ProductList setCartCount={setCartCount} />
+      {/* ProductList now gets setCartCount directly from Context, no props needed */}
+      {/* Previously: <ProductList setCartCount={setCartCount} /> */}
+      <ProductList />
     </div>
   )
 }

@@ -1,14 +1,16 @@
 
 import React from 'react'
-
-// Define props interface for Navbar
-interface NavbarProps {
-  cartCount: number
-}
+import { useCart } from '../contexts/CartContext'
 
 // Navbar component - displays store title and dynamic cart count
-// Now receives cartCount as prop from parent (Header component)
-const Navbar: React.FC<NavbarProps> = ({ cartCount }) => {
+// Now uses Context API to get cartCount directly instead of receiving as prop
+// Context API eliminates prop drilling from App → Layout → Header → Navbar
+const Navbar: React.FC = () => {
+  // Get cartCount directly from Context - no props needed!
+  // Previously: const Navbar: React.FC<NavbarProps> = ({ cartCount }) => { ... }
+  // Previously had to receive cartCount as prop from Header component
+  const { cartCount } = useCart()
+
   return (
     <nav style={{ backgroundColor: 'white', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)', borderBottom: '1px solid #f3f4f6', paddingLeft: '24px', paddingRight: '24px', paddingTop: '12px', paddingBottom: '12px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

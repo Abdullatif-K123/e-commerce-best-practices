@@ -1,21 +1,15 @@
 
 import React from 'react'
-import { useCart } from '../contexts/CartContext'
+import { useCartStore } from '../stores/cartStore'
 
-// Navbar component - displays store title and dynamic cart count
-// Now uses Context API to get cartCount directly instead of receiving as prop
-// Context API eliminates prop drilling from App → Layout → Header → Navbar
 const Navbar: React.FC = () => {
-  // Get cartCount directly from Context - no props needed!
-  // Previously: const Navbar: React.FC<NavbarProps> = ({ cartCount }) => { ... }
-  // Previously had to receive cartCount as prop from Header component
-  const { cartCount } = useCart()
+  const cartCount = useCartStore((state) => state.cartCount)
 
   return (
     <nav style={{ backgroundColor: 'white', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)', borderBottom: '1px solid #f3f4f6', paddingLeft: '24px', paddingRight: '24px', paddingTop: '12px', paddingBottom: '12px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h1 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1f2937' }}>
-          React Store
+          React Store dsf
         </h1>
         <div style={{ display: 'flex', alignItems: 'center', backgroundColor: '#f9fafb', paddingLeft: '16px', paddingRight: '16px', paddingTop: '8px', paddingBottom: '8px', borderRadius: '9999px', cursor: 'pointer' }}>
           <svg 

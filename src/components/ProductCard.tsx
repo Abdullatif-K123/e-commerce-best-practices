@@ -1,6 +1,6 @@
 import React from 'react'
-import { useCart } from '../contexts/CartContext'
-
+import { useCartStore } from '../stores/cartStore'
+ 
 interface Product {
   id: number
   title: string
@@ -13,24 +13,27 @@ interface ProductCardProps {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { setCartCount, quantities, setQuantity } = useCart()
-  const quantity = quantities[product.id] || 0
+  const cartCount = useCartStore((state) => state.cartCount)
+  const addToCart = useCartStore((state) => state.addToCart)
+  
+ 
+  const quantity = useCartStore((state) => state.quantities[product.id]) || 0
 
-  const increaseQuantity = () => {
-    const newQuantity = quantity + 1
-    setQuantity(product.id, newQuantity)
-    setCartCount(1)
+  const handleIncreaseQuantity = () => {
+    useCartStore.getState().increaseQuantity(product.id)
   }
 
-  const decreaseQuantity = () => {
+  const handleDecreaseQuantity = () => {
     if (quantity > 0) {
-      const newQuantity = quantity - 1
-      setQuantity(product.id, newQuantity)
-      setCartCount(-1)
+      useCartStore.getState().decreaseQuantity(product.id)
     }
   }
 
+  const handleAddToCart = () => {
  
+    addToCart(quantity)
+    useCartStore.getState().setQuantity(product.id, 0)
+  }
 
   return (
     <div style={{ backgroundColor: 'white', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)', overflow: 'hidden', border: '1px solid #f3f4f6', transition: 'all 0.2s' }}>
@@ -56,7 +59,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <span style={{ fontSize: '14px', color: '#6b7280' }}>Qty:</span>
           <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #e5e7eb', borderRadius: '8px', overflow: 'hidden' }}>
             <button
-              onClick={decreaseQuantity}
+              onClick={handleDecreaseQuantity}
               style={{ paddingLeft: '12px', paddingRight: '12px', paddingTop: '6px', paddingBottom: '6px', color: '#6b7280', backgroundColor: 'transparent', border: 'none', borderRight: '1px solid #e5e7eb', fontSize: '14px', fontWeight: '500', cursor: 'pointer' }}
             >
               -
@@ -65,14 +68,28 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               {quantity}
             </span>
             <button
-              onClick={increaseQuantity}
+              onClick={handleIncreaseQuantity}
               style={{ paddingLeft: '12px', paddingRight: '12px', paddingTop: '6px', paddingBottom: '6px', color: '#6b7280', backgroundColor: 'transparent', border: 'none', borderLeft: '1px solid #e5e7eb', fontSize: '14px', fontWeight: '500', cursor: 'pointer' }}
             >
               +
             </button>
           </div>
         </div>
- 
+
+        <button
+          onClick={handleAddToCart}
+          style={{ width: '100%', background: 'linear-gradient(to right, #2563eb, #1d4ed8)', color: 'white', paddingTop: '10px', paddingBottom: '10px', paddingLeft: '16px', paddingRight: '16px', borderRadius: '8px', fontSize: '14px', fontWeight: '500', border: 'none', cursor: 'pointer', boxShadow: '0 1px 2px rgba(0, 0, 0, 0.1)', transition: 'all 0.2s' }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.background = 'linear-gradient(to right, #1d4ed8, #1e40af)'
+            e.currentTarget.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)'
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.background = 'linear-gradient(to right, #2563eb, #1d4ed8)'
+            e.currentTarget.style.boxShadow = '0 1px 2px rgba(0, 0, 0, 0.1)'
+          }}
+        >
+          Add To Cart
+        </button>
       </div>
     </div>
   )

@@ -1,16 +1,43 @@
-# React + Vite
+# BP Global State - React State Management Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A complete educational project demonstrating **different approaches to handling global state** in React using a simple **E-Commerce** application.
 
-Currently, two official plugins are available:
+## 🎯 Purpose
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository shows the evolution of state management techniques in React — from basic local state to modern solutions. Perfect for developers who want to understand **when and why** to use different state management strategies.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Product listing with images
+- Add to Cart functionality with quantity control
+- Persistent cart count in Navbar
+- Multiple branches showing different state management approaches
+- Clean UI with Tailwind CSS
+- Built with React 19 + TypeScript + Vite
 
-## Expanding the ESLint configuration
+## 📂 Branches Overview
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Branch                          | State Management Method       | Description |
+|-------------------------------|-------------------------------|-----------|
+| `master`                      | Local State (`useState`)      | Basic implementation. Each product manages its own quantity. |
+| `uplifiting-state`            | Lifting State Up              | Cart state moved to parent (`App`) and passed via props. |
+| `03-prop-drilling`            | Prop Drilling                 | Demonstrates the pain of deep prop passing. |
+| `04-context-api-with-quantity`| React Context API             | Using Context to share cart state globally. |
+| `fix-cart-quantity-bug`       | Context API (Fixed)           | Bug fixes for quantity handling. |
+
+> **Recommended:** Checkout each branch and compare the code to understand the progression.
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+
+### Installation
+
+```bash
+git clone https://github.com/Abdullatif-K123/BP-global-state.git
+cd BP-global-state
+
+# Install dependencies
+npm install
